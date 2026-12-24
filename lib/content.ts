@@ -21,9 +21,9 @@ export const profile = {
   location: 'Chennai, India',
   coordinates: '13.08° N · 80.27° E',
   portrait: {
-    // Drop a photo into /public/images and set this to '/images/portrait.jpg' to replace the placeholder.
-    image: null as string | null,
-    alt: 'Portrait of Harshitha Golla',
+    // Set this to null to show the monogram placeholder instead of the photo.
+    image: '/images/portrait.png' as string | null,
+    alt: 'Harshitha Golla, photographed in a mirror selfie',
   },
 } as const
 
@@ -54,7 +54,7 @@ export const hero = {
     bottom: 'questions first —',
   },
   caption: {
-    fig: 'Fig. 01 — a portrait, to be placed',
+    fig: 'Fig. 01 — Harshitha Golla',
     place: 'Chennai',
   },
   placeholderLabel: 'Portrait placeholder',
