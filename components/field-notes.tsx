@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { fieldNotes } from '@/lib/content'
+import { fieldNotes, getReadingTime, isPublished } from '@/lib/field-notes'
 import { Reveal } from '@/components/reveal'
 import { SectionLabel } from '@/components/section-label'
 
@@ -56,7 +56,7 @@ export function FieldNotes() {
 
         <ol className="mt-5 border-t border-foreground/12">
           {fieldNotes.entries.map((note, index) => {
-            const published = Boolean(note.content && note.content.length > 0)
+            const published = isPublished(note)
 
             return (
               <li key={note.slug} className="border-b border-foreground/12">
@@ -82,7 +82,7 @@ export function FieldNotes() {
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground lg:col-span-3 lg:flex-col lg:items-end lg:justify-between lg:gap-2">
                       <span className="flex flex-col gap-1 lg:items-end">
                         <span>{note.date}</span>
-                        <span>{note.readingTime}</span>
+                        <span>{getReadingTime(note)}</span>
                       </span>
                       {published ? (
                         <Link

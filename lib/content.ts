@@ -1,4 +1,5 @@
 // All homepage copy lives here so the components stay purely presentational.
+// Field Notes entries and article bodies live in lib/field-notes.ts.
 // Values wrapped in [ square brackets ] are intentional placeholders waiting to be replaced.
 
 export type NavLink = { label: string; href: string }
@@ -9,30 +10,6 @@ export type ContactLink = {
   href: string
   ariaLabel: string
   external?: boolean
-}
-
-export type FieldNoteEntry = {
-  slug: string
-  index: string
-  category: string
-  title: string
-  excerpt: string
-  date: string
-  readingTime: string
-  // Add an array of paragraphs here to publish the note at /field-notes/<slug>.
-  content: string[] | null
-}
-
-export type FieldNotesContent = {
-  label: string
-  headline: { lead: string; emphasis: string }
-  intro: string
-  categories: { number: string; title: string; description: string }[]
-  entriesLabel: string
-  entriesNote: string
-  entries: FieldNoteEntry[]
-  forthcomingLabel: string
-  readLabel: string
 }
 
 export const profile = {
@@ -230,76 +207,6 @@ export const beyondCode = {
     value: '[ Personal interests and creative pursuits — to be added ]',
   },
 } as const
-
-export const fieldNotes: FieldNotesContent = {
-  label: 'Field Notes',
-  headline: {
-    lead: 'Notes from the margins',
-    emphasis: 'of a degree.',
-  },
-  intro:
-    'A personal research and exploration journal — things I discover, questions I explore, technologies I learn and ideas I investigate.',
-  categories: [
-    {
-      number: '01',
-      title: 'AI & Technology',
-      description: 'Explorations of artificial intelligence, emerging technologies and their possibilities.',
-    },
-    {
-      number: '02',
-      title: 'Questions & Observations',
-      description: 'Overlooked problems, assumptions worth questioning and interesting observations.',
-    },
-    {
-      number: '03',
-      title: 'Building & Learning',
-      description:
-        'Technical experiments, lessons from application development and reflections on projects.',
-    },
-    {
-      number: '04',
-      title: 'Intersections',
-      description:
-        'Ideas connecting technology, people, data, business and other disciplines.',
-    },
-  ],
-  entriesLabel: 'Sample entries',
-  entriesNote: 'Editable placeholders — replace the bracketed fields to publish a note.',
-  entries: [
-    {
-      slug: 'note-01',
-      index: '01',
-      category: '[ Category ]',
-      title: '[ Note title ]',
-      excerpt: '[ Short description — one or two lines introducing the note. ]',
-      date: '[ Date ]',
-      readingTime: '[ Reading time ]',
-      content: null,
-    },
-    {
-      slug: 'note-02',
-      index: '02',
-      category: '[ Category ]',
-      title: '[ Note title ]',
-      excerpt: '[ Short description — one or two lines introducing the note. ]',
-      date: '[ Date ]',
-      readingTime: '[ Reading time ]',
-      content: null,
-    },
-    {
-      slug: 'note-03',
-      index: '03',
-      category: '[ Category ]',
-      title: '[ Note title ]',
-      excerpt: '[ Short description — one or two lines introducing the note. ]',
-      date: '[ Date ]',
-      readingTime: '[ Reading time ]',
-      content: null,
-    },
-  ],
-  forthcomingLabel: 'Forthcoming',
-  readLabel: 'Read note',
-}
 
 export const contact = {
   label: 'Contact',
