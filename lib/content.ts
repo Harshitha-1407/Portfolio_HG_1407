@@ -1,36 +1,46 @@
-// All copy for the site lives here so the components stay purely presentational.
-// Fields wrapped in [ square brackets ] are intentional placeholders waiting to be replaced.
+// All homepage copy lives here so the components stay purely presentational.
+// Values wrapped in [ square brackets ] are intentional placeholders waiting to be replaced.
 
 export type NavLink = { label: string; href: string }
 
-export type Project = {
-  id: string
-  plate: string
-  image: string
-  imageAlt: string
-  title: string
-  description: string
-  technologies: string[]
-  status: string
-  href: string | null
+export type ContactLink = {
+  label: string
+  value: string
+  href: string
+  ariaLabel: string
+  external?: boolean
 }
 
-export type FieldNote = {
+export type FieldNoteEntry = {
+  slug: string
   index: string
   category: string
   title: string
   excerpt: string
-  meta: string
-  href: string | null
+  date: string
+  readingTime: string
+  // Add an array of paragraphs here to publish the note at /field-notes/<slug>.
+  content: string[] | null
 }
 
-export type ContactLink = { label: string; value: string; href: string | null }
+export type FieldNotesContent = {
+  label: string
+  headline: { lead: string; emphasis: string }
+  intro: string
+  categories: { number: string; title: string; description: string }[]
+  entriesLabel: string
+  entriesNote: string
+  entries: FieldNoteEntry[]
+  forthcomingLabel: string
+  readLabel: string
+}
 
 export const profile = {
   name: 'Harshitha Golla',
   monogram: 'HG',
   role: 'Artificial Intelligence Undergraduate',
   institution: 'SAI University, Chennai',
+  identity: 'AI Undergraduate · Emerging Technologist · Curious Builder',
   location: 'Chennai, India',
   coordinates: '13.08° N · 80.27° E',
   portrait: {
@@ -55,9 +65,9 @@ export const hero = {
     emphasis: 'Curiosity into creation.',
   },
   intro:
-    "I'm an Artificial Intelligence undergraduate interested in exploring the intersections of technology, people and ideas.",
+    "I'm an Artificial Intelligence undergraduate at SAI University, Chennai, interested in exploring the intersections of technology, people and ideas.",
   support:
-    'I enjoy questioning conventional approaches, discovering overlooked problems and connecting ideas to explore new possibilities.',
+    'I enjoy questioning conventional approaches, discovering overlooked problems and connecting seemingly unrelated ideas to explore new possibilities.',
   actions: [
     { label: 'Explore my work', href: '#projects', kind: 'primary' },
     { label: 'Discover how I think', href: '#my-lens', kind: 'ghost' },
@@ -77,23 +87,31 @@ export const exploring = {
   label: 'Currently Exploring',
   headline: 'What holds my attention right now.',
   intro:
-    'Between lectures and late-night rabbit holes, these are the threads I keep pulling on.',
+    'A snapshot of what currently holds my attention — a working list that shifts as my interests evolve.',
   items: [
     {
+      number: '01',
       title: 'Artificial Intelligence',
-      description: 'Models, systems and the questions they quietly raise.',
+      description:
+        'Exploring intelligent systems, machine learning and the possibilities and limitations of AI.',
     },
     {
-      title: 'Human-centred technology',
-      description: 'Designing around people, not just around what is possible.',
+      number: '02',
+      title: 'Human-centred Technology',
+      description:
+        'Interested in how technology can work alongside people and address meaningful human needs.',
     },
     {
-      title: 'Problem discovery',
-      description: 'Finding what is overlooked before proposing what comes next.',
+      number: '03',
+      title: 'Problem Discovery',
+      description:
+        'Exploring overlooked problems, questioning assumptions and understanding real needs before proposing solutions.',
     },
     {
-      title: 'Application development',
-      description: 'Turning loose ideas into something that actually works.',
+      number: '04',
+      title: 'Application Development',
+      description:
+        'Learning to transform ideas into practical applications through experimentation and building.',
     },
   ],
   questionLabel: 'An open question',
@@ -108,13 +126,40 @@ export const lens = {
     emphasis: 'I start with questions.',
   },
   intro:
-    'Four habits shape the way I approach a problem — whether it is a dataset, a classroom or an ordinary afternoon.',
+    'I’m interested in understanding the problem before deciding what the solution should look like. My approach combines observation, questioning, connecting ideas, investigation and experimentation.',
   principles: [
-    { number: '01', title: 'Observe', description: 'Notice what is usually walked past.' },
-    { number: '02', title: 'Question', description: 'Ask what is being assumed — and by whom.' },
-    { number: '03', title: 'Connect', description: 'Look for the thread between distant ideas.' },
-    { number: '04', title: 'Build', description: 'Make the thought tangible enough to test.' },
+    {
+      number: '01',
+      title: 'Notice',
+      description: 'Recognise overlooked details, patterns and problems.',
+    },
+    {
+      number: '02',
+      title: 'Question',
+      description: 'Challenge assumptions and understand why something works the way it does.',
+    },
+    {
+      number: '03',
+      title: 'Connect',
+      description: 'Bring together different ideas, technologies and perspectives.',
+    },
+    {
+      number: '04',
+      title: 'Investigate',
+      description: 'Explore real needs, research possibilities and understand constraints.',
+    },
+    {
+      number: '05',
+      title: 'Build',
+      description: 'Experiment, prototype and turn ideas into something tangible.',
+    },
+    {
+      number: '06',
+      title: 'Reflect',
+      description: 'Evaluate what worked, what didn’t and what could be improved.',
+    },
   ],
+  footnote: 'A personal philosophy, not a fixed process — every project bends it a little differently.',
   link: {
     label: 'See how the approach takes shape in Field Notes',
     href: '#field-notes',
@@ -127,103 +172,134 @@ export const selectedWork = {
     lead: 'Space for work',
     emphasis: 'worth showing.',
   },
-  note: 'Three slots are held open for real projects. Every field on these cards is a marked placeholder, ready to be replaced with the work itself.',
-  entryLabel: 'Entry',
-  linkLabel: 'View project',
+  note: 'Three projects from different parts of my development journey — human–AI collaboration, practical problem-solving and social technology.',
+  entryLabel: 'Project',
+  linkLabel: 'View case study',
 } as const
-
-export const projects: Project[] = [
-  {
-    id: 'project-01',
-    plate: 'Plate 01',
-    image: '/images/plate-01.png',
-    imageAlt: 'Blank notebook and brass dividers resting on a dark wooden desk',
-    title: '[ Project title ]',
-    description:
-      '[ Short description — the problem it looks at, the questions it began with, and what it set out to make. ]',
-    technologies: ['[ Technology ]', '[ Technology ]', '[ Technology ]'],
-    status: '[ Status — to be updated ]',
-    href: null,
-  },
-  {
-    id: 'project-02',
-    plate: 'Plate 02',
-    image: '/images/plate-02.png',
-    imageAlt: 'Brass wire and beads arranged as an abstract constellation on dark paper',
-    title: '[ Project title ]',
-    description:
-      '[ Short description — what it explores, who it is for, and what changed between the first idea and the last. ]',
-    technologies: ['[ Technology ]', '[ Technology ]', '[ Technology ]'],
-    status: '[ Status — to be updated ]',
-    href: null,
-  },
-  {
-    id: 'project-03',
-    plate: 'Plate 03',
-    image: '/images/plate-03.png',
-    imageAlt: 'A small stack of clothbound books with a dried stem laid across them',
-    title: '[ Project title ]',
-    description:
-      '[ Short description — the overlooked problem, the approach taken, and the questions it left open. ]',
-    technologies: ['[ Technology ]', '[ Technology ]', '[ Technology ]'],
-    status: '[ Status — to be updated ]',
-    href: null,
-  },
-]
 
 export const beyondCode = {
   label: 'Beyond the Code',
   headline: 'Beyond the Code',
-  lead: 'A second-year Artificial Intelligence undergraduate at SAI University, Chennai — most of what shapes the work happens outside the syllabus: in conversations, side projects and the questions that follow me home.',
-  note: 'The details below are held open as placeholders for now.',
-  entries: [
-    { label: 'Academics', value: '[ Degree focus, coursework or academic note — add here ]' },
-    { label: 'Campus life', value: '[ Student involvement or community — add here ]' },
-    { label: 'Leadership', value: '[ Leadership experience or initiative — add here ]' },
-    { label: 'Off-screen', value: '[ Interests beyond programming — add here ]' },
+  intro: [
+    'I’m currently pursuing a Bachelor of Technology in Artificial Intelligence at SAI University, Chennai.',
+    'My academic journey has exposed me to areas including artificial intelligence, machine learning, data science and fintech. Alongside my coursework, I enjoy exploring application development, experimenting with ideas and understanding how technology can address real-world problems.',
+    'I’m particularly interested in interdisciplinary thinking — discovering how concepts from different fields can come together to create new possibilities.',
+    'I’m still exploring the kind of technologist I want to become, and I see learning, experimenting and building as an important part of that journey.',
   ],
+  education: {
+    label: 'Education',
+    degree: 'B.Tech in Artificial Intelligence',
+    school: 'SAI University, Chennai',
+    standing: 'Second-year undergraduate',
+    rows: [
+      { label: 'Academic achievement', value: '9.48 CGPA after first year' },
+      {
+        label: 'Additional learning',
+        value: 'IIT Madras BS in Data Science — [ participation status to be confirmed ]',
+      },
+    ],
+  },
+  involvement: {
+    label: 'Leadership & campus involvement',
+    roles: [
+      {
+        title: 'Student Representative — School of AI',
+        description:
+          'Involved in student representation, communication and raising academic or student-related concerns.',
+      },
+      {
+        title: 'Hostel Committee Administrator',
+        description:
+          'Involved in coordinating hostel-related concerns, gathering student feedback and communicating issues through the committee.',
+      },
+    ],
+  },
+  interests: {
+    label: 'Academic interests',
+    items: [
+      'Artificial Intelligence',
+      'Machine Learning',
+      'Human-Centred AI',
+      'Data Science',
+      'Business Analytics',
+      'FinTech',
+    ],
+  },
+  beyondAcademics: {
+    label: 'Beyond academics',
+    value: '[ Personal interests and creative pursuits — to be added ]',
+  },
 } as const
 
-export const fieldNotes = {
+export const fieldNotes: FieldNotesContent = {
   label: 'Field Notes',
   headline: {
     lead: 'Notes from the margins',
     emphasis: 'of a degree.',
   },
   intro:
-    'A space for future writing — questions, observations, technical explorations and things learned the slow way.',
+    'A personal research and exploration journal — things I discover, questions I explore, technologies I learn and ideas I investigate.',
+  categories: [
+    {
+      number: '01',
+      title: 'AI & Technology',
+      description: 'Explorations of artificial intelligence, emerging technologies and their possibilities.',
+    },
+    {
+      number: '02',
+      title: 'Questions & Observations',
+      description: 'Overlooked problems, assumptions worth questioning and interesting observations.',
+    },
+    {
+      number: '03',
+      title: 'Building & Learning',
+      description:
+        'Technical experiments, lessons from application development and reflections on projects.',
+    },
+    {
+      number: '04',
+      title: 'Intersections',
+      description:
+        'Ideas connecting technology, people, data, business and other disciplines.',
+    },
+  ],
+  entriesLabel: 'Sample entries',
+  entriesNote: 'Editable placeholders — replace the bracketed fields to publish a note.',
   entries: [
     {
+      slug: 'note-01',
       index: '01',
-      category: 'Question',
+      category: '[ Category ]',
       title: '[ Note title ]',
-      excerpt:
-        '[ One or two lines of the note will sit here — an observation, a question or something learned along the way. ]',
-      meta: '[ Date ] · [ Reading time ]',
-      href: null,
+      excerpt: '[ Short description — one or two lines introducing the note. ]',
+      date: '[ Date ]',
+      readingTime: '[ Reading time ]',
+      content: null,
     },
     {
+      slug: 'note-02',
       index: '02',
-      category: 'Observation',
+      category: '[ Category ]',
       title: '[ Note title ]',
-      excerpt:
-        '[ One or two lines of the note will sit here — an observation, a question or something learned along the way. ]',
-      meta: '[ Date ] · [ Reading time ]',
-      href: null,
+      excerpt: '[ Short description — one or two lines introducing the note. ]',
+      date: '[ Date ]',
+      readingTime: '[ Reading time ]',
+      content: null,
     },
     {
+      slug: 'note-03',
       index: '03',
-      category: 'Learning',
+      category: '[ Category ]',
       title: '[ Note title ]',
-      excerpt:
-        '[ One or two lines of the note will sit here — an observation, a question or something learned along the way. ]',
-      meta: '[ Date ] · [ Reading time ]',
-      href: null,
+      excerpt: '[ Short description — one or two lines introducing the note. ]',
+      date: '[ Date ]',
+      readingTime: '[ Reading time ]',
+      content: null,
     },
-  ] satisfies FieldNote[],
+  ],
   forthcomingLabel: 'Forthcoming',
   readLabel: 'Read note',
-} as const
+}
 
 export const contact = {
   label: 'Contact',
@@ -232,14 +308,30 @@ export const contact = {
     emphasis: 'interesting in mind?',
   },
   intro:
-    'A project, a research idea, an internship or simply a question worth chasing — I would like to hear about it.',
+    'A project, an interesting problem, a research idea or an opportunity to collaborate — I’m open to meaningful conversations and new possibilities.',
   links: [
-    { label: 'Email', value: '[ your email address ]', href: null },
-    { label: 'LinkedIn', value: '[ your LinkedIn profile ]', href: null },
-    { label: 'GitHub', value: '[ your GitHub profile ]', href: null },
+    {
+      label: 'Email',
+      value: 'srimahahari1407@gmail.com',
+      href: 'mailto:srimahahari1407@gmail.com',
+      ariaLabel: 'Email Harshitha Golla at srimahahari1407@gmail.com',
+    },
+    {
+      label: 'LinkedIn',
+      value: 'Harshitha Golla',
+      href: 'https://www.linkedin.com/in/harshitha-golla-58711037b/',
+      ariaLabel: 'Harshitha Golla on LinkedIn (opens in a new tab)',
+      external: true,
+    },
+    {
+      label: 'GitHub',
+      value: 'Harshitha-1407',
+      href: 'https://github.com/Harshitha-1407',
+      ariaLabel: 'Harshitha-1407 on GitHub (opens in a new tab)',
+      external: true,
+    },
   ] satisfies ContactLink[],
   signoff: '— Harshitha',
-  addLinkLabel: 'Add link',
 } as const
 
 export const footer = {

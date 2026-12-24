@@ -1,7 +1,9 @@
-import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { projects, selectedWork } from '@/lib/content'
+import { selectedWork } from '@/lib/content'
+import { projects } from '@/lib/projects'
 import { cn } from '@/lib/utils'
+import { ProjectVisual } from '@/components/project-visual'
 import { Reveal } from '@/components/reveal'
 import { SectionLabel } from '@/components/section-label'
 
@@ -35,7 +37,7 @@ export function SelectedWork() {
             const flipped = index % 2 === 1
 
             return (
-              <Reveal key={project.id}>
+              <Reveal key={project.slug}>
                 <article className="group grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
                   <div
                     className={cn(
@@ -49,38 +51,43 @@ export function SelectedWork() {
                         plateAspect[index % plateAspect.length],
                       )}
                     >
-                      <Image
-                        src={project.image}
-                        alt={project.imageAlt}
-                        fill
-                        sizes="(min-width: 1024px) 640px, 100vw"
-                        className="object-cover opacity-85 transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
-                      />
+                      <div className="absolute inset-0 transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.02]">
+                        <ProjectVisual variant={project.visual} />
+                      </div>
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-background/75 via-background/5 to-background/10"
+                        className="absolute inset-0 bg-gradient-to-t from-background/55 via-transparent to-background/15"
                       />
                       <span className="absolute left-4 top-4 rounded-[2px] border border-foreground/20 bg-background/60 px-2 py-1 text-[10px] uppercase tracking-[0.22em] text-foreground/80 backdrop-blur-sm">
-                        {project.plate}
+                        {project.visualLabel}
                       </span>
                     </div>
                   </div>
 
                   <div className={cn('lg:col-span-5', flipped && 'lg:order-1 lg:col-span-6')}>
                     <p className="eyebrow text-highlight">
-                      {selectedWork.entryLabel} {String(index + 1).padStart(2, '0')}
+                      {selectedWork.entryLabel} {project.number}
                     </p>
                     <h3 className="mt-3 font-serif text-balance text-3xl leading-tight sm:text-4xl">
                       {project.title}
                     </h3>
+                    {project.tagline && (
+                      <p className="mt-2 font-serif text-lg italic text-highlight/90">
+                        {project.tagline}
+                      </p>
+                    )}
                     <p className="mt-4 max-w-md text-pretty leading-relaxed text-muted-foreground">
-                      {project.description}
+                      {project.summary}
                     </p>
 
-                    <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
-                      {project.technologies.map((technology, technologyIndex) => (
+                    <p className="mt-5 max-w-md text-[11px] uppercase leading-relaxed tracking-[0.18em] text-muted-foreground/90">
+                      {project.categoryLine}
+                    </p>
+
+                    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Verified technologies">
+                      {project.technologies.map((technology) => (
                         <li
-                          key={`${project.id}-tech-${technologyIndex}`}
+                          key={technology}
                           className="rounded-[2px] border border-foreground/12 px-2 py-0.5 text-[11px] uppercase tracking-[0.12em] text-muted-foreground"
                         >
                           {technology}
@@ -94,21 +101,17 @@ export function SelectedWork() {
                     </p>
 
                     <div className="mt-6">
-                      {project.href ? (
-                        <a
-                          href={project.href}
-                          className="inline-flex items-center gap-1.5 border-b border-highlight/40 pb-1 text-sm text-highlight transition-colors duration-300 hover:border-highlight"
-                        >
-                          {selectedWork.linkLabel}
-                          <ArrowUpRight aria-hidden="true" className="size-4" />
-                        </a>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 border-b border-dashed border-foreground/20 pb-1 text-sm text-muted-foreground/80">
-                          {selectedWork.linkLabel}
-                          <ArrowUpRight aria-hidden="true" className="size-4" />
-                          <span className="sr-only"> — link not added yet</span>
-                        </span>
-                      )}
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="group/link inline-flex items-center gap-1.5 border-b border-highlight/40 pb-1 text-sm text-highlight transition-colors duration-300 hover:border-highlight"
+                      >
+                        {selectedWork.linkLabel}
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="size-4 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                        />
+                        <span className="sr-only"> — {project.title}</span>
+                      </Link>
                     </div>
                   </div>
                 </article>

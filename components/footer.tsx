@@ -1,7 +1,12 @@
 import { ArrowUp } from 'lucide-react'
 import { footer, profile } from '@/lib/content'
 
-export function Footer() {
+type FooterProps = {
+  // Case-study and note pages point back to the homepage top.
+  homeHref?: string
+}
+
+export function Footer({ homeHref = '#top' }: FooterProps) {
   return (
     <footer className="border-t border-foreground/10">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
@@ -18,7 +23,7 @@ export function Footer() {
         <div className="flex items-center gap-6 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
           <span className="hidden sm:inline">{footer.setIn}</span>
           <a
-            href="#top"
+            href={homeHref}
             className="group inline-flex items-center gap-2 text-foreground/80 transition-colors duration-300 hover:text-highlight"
           >
             {footer.backToTop}

@@ -20,9 +20,7 @@ export function Hero() {
                 />
                 <p className="eyebrow leading-[1.75] text-highlight">
                   <span className="block">{profile.name}</span>
-                  <span className="block text-muted-foreground">
-                    {profile.role} — {profile.institution}
-                  </span>
+                  <span className="block text-muted-foreground">{profile.identity}</span>
                 </p>
               </div>
             </Reveal>

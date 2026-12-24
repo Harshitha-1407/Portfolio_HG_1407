@@ -23,7 +23,7 @@ export function MyLens() {
           </Reveal>
         </div>
 
-        <ol className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+        <ol className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
           {lens.principles.map((principle, index) => (
             <li
               key={principle.number}
@@ -33,12 +33,14 @@ export function MyLens() {
                 aria-hidden="true"
                 className="absolute -top-[3.5px] left-0 h-[7px] w-[7px] rounded-full border border-highlight/70 bg-background transition-colors duration-300 group-hover:bg-highlight"
               />
-              <Reveal delay={index * 90}>
+              <Reveal delay={index * 70}>
                 <span className="font-serif text-xl italic text-highlight">
                   {principle.number}
                 </span>
-                <h3 className="mt-2 font-serif text-3xl leading-tight">{principle.title}</h3>
-                <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
+                <h3 className="mt-2 font-serif text-2xl uppercase leading-tight tracking-[0.08em]">
+                  {principle.title}
+                </h3>
+                <p className="mt-3 max-w-xs text-pretty text-sm leading-relaxed text-muted-foreground">
                   {principle.description}
                 </p>
               </Reveal>
@@ -47,9 +49,12 @@ export function MyLens() {
         </ol>
 
         <Reveal>
+          <p className="mt-12 max-w-xl font-serif text-lg italic leading-snug text-muted-foreground">
+            {lens.footnote}
+          </p>
           <a
             href={lens.link.href}
-            className="group mt-14 inline-flex items-center gap-2.5 text-sm text-highlight underline decoration-highlight/40 underline-offset-[6px] transition-colors duration-300 hover:decoration-highlight"
+            className="group mt-10 inline-flex items-center gap-2.5 text-sm text-highlight underline decoration-highlight/40 underline-offset-[6px] transition-colors duration-300 hover:decoration-highlight"
           >
             {lens.link.label}
             <ArrowRight

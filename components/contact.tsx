@@ -30,33 +30,22 @@ export function Contact() {
             <ul className="border-t border-foreground/12">
               {contact.links.map((link) => (
                 <li key={link.label} className="border-b border-foreground/12">
-                  {link.href ? (
-                    <a
-                      href={link.href}
-                      className="group flex items-center justify-between gap-4 py-4 transition-colors duration-300 hover:text-highlight"
-                    >
-                      <span className="flex flex-col gap-1">
-                        <span className="eyebrow text-highlight">{link.label}</span>
-                        <span className="font-serif text-lg">{link.value}</span>
-                      </span>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        className="size-4 shrink-0 text-muted-foreground transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-highlight"
-                      />
-                    </a>
-                  ) : (
-                    <div className="flex items-center justify-between gap-4 py-4">
-                      <span className="flex flex-col gap-1">
-                        <span className="eyebrow text-highlight">{link.label}</span>
-                        <span className="font-serif text-lg text-muted-foreground">
-                          {link.value}
-                        </span>
-                      </span>
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground/70">
-                        {contact.addLinkLabel}
-                      </span>
-                    </div>
-                  )}
+                  <a
+                    href={link.href}
+                    aria-label={link.ariaLabel}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                    className="group flex items-center justify-between gap-4 py-4 transition-colors duration-300 hover:text-highlight"
+                  >
+                    <span className="flex min-w-0 flex-col gap-1">
+                      <span className="eyebrow text-highlight">{link.label}</span>
+                      <span className="break-words font-serif text-lg">{link.value}</span>
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-4 shrink-0 text-muted-foreground transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-highlight"
+                    />
+                  </a>
                 </li>
               ))}
             </ul>

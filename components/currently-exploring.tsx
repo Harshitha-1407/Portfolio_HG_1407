@@ -22,9 +22,12 @@ export function CurrentlyExploring() {
 
           <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-7">
             {exploring.items.map((item, index) => (
-              <li key={item.title} className="border-t border-foreground/12">
+              <li key={item.number} className="border-t border-foreground/12">
                 <Reveal delay={index * 80} className="py-6">
-                  <h3 className="font-serif text-2xl leading-snug">{item.title}</h3>
+                  <span className="font-serif text-base italic text-highlight">
+                    {item.number}
+                  </span>
+                  <h3 className="mt-1 font-serif text-2xl leading-snug">{item.title}</h3>
                   <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import { nav, profile } from '@/lib/content'
 import { cn } from '@/lib/utils'
@@ -8,18 +9,27 @@ import { cn } from '@/lib/utils'
 const sectionIds = nav.map((item) => item.href.replace('#', ''))
 
 export function Navbar() {
+  const pathname = usePathname()
+  const isHome = pathname === '/'
   const [activeId, setActiveId] = useState('')
-  const [scrolled, setScrolled] = useState(false)
+  const [scrolled, setScrolled] = useState(!isHome)
   const [menuOpen, setMenuOpen] = useState(false)
   const [pill, setPill] = useState({ left: 0, width: 0, visible: false })
   const listRef = useRef<HTMLUListElement>(null)
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 
-  // Track which section is in view for the active pill and mobile menu state.
+  // Homepage: track which section is in view. Subpages: highlight their parent section.
   useEffect(() => {
     const update = () => {
-      setScrolled(window.scrollY > 16)
+      setScrolled(!isHome || window.scrollY > 16)
+
+      if (!isHome) {
+        const base = pathname.split('/')[1]
+        setActiveId(base === 'field-notes' ? 'field-notes' : 'projects')
+        return
+      }
+
       const marker = window.innerHeight * 0.35
       let current = ''
 
@@ -44,7 +54,7 @@ export function Navbar() {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
-  }, [])
+  }, [isHome, pathname])
 
   // Slide the pill to whichever link is active.
   useEffect(() => {
@@ -97,6 +107,8 @@ export function Navbar() {
     }
   }, [menuOpen])
 
+  const hrefFor = (hash: string) => (isHome ? hash : `/${hash}`)
+
   return (
     <>
       <header
@@ -109,7 +121,7 @@ export function Navbar() {
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8 lg:h-[72px]">
           <a
-            href="#top"
+            href={hrefFor('#top')}
             aria-label={`${profile.name} — back to top`}
             className="group relative z-10 font-serif text-[22px] leading-none tracking-tight"
           >
@@ -138,7 +150,7 @@ export function Navbar() {
                       ref={(node) => {
                         linkRefs.current[id] = node
                       }}
-                      href={item.href}
+                      href={hrefFor(item.href)}
                       aria-current={isActive ? 'true' : undefined}
                       className={cn(
                         'block rounded-full px-4 py-2 text-[13px] tracking-wide transition-colors duration-300',
@@ -178,7 +190,10 @@ export function Navbar() {
           id="mobile-menu"
           className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-foreground/10 bg-background/95 backdrop-blur-lg lg:hidden"
         >
-          <nav aria-label="Mobile" className="mx-auto flex min-h-full max-w-6xl flex-col px-5 pb-10 pt-4 sm:px-8">
+          <nav
+            aria-label="Mobile"
+            className="mx-auto flex min-h-full max-w-6xl flex-col px-5 pb-10 pt-4 sm:px-8"
+          >
             <ul className="flex flex-col">
               {nav.map((item, index) => {
                 const id = item.href.replace('#', '')
@@ -186,7 +201,7 @@ export function Navbar() {
                 return (
                   <li key={item.href} className="border-b border-foreground/10">
                     <a
-                      href={item.href}
+                      href={hrefFor(item.href)}
                       onClick={() => setMenuOpen(false)}
                       aria-current={isActive ? 'true' : undefined}
                       className={cn(

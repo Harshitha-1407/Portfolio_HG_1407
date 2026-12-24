@@ -19,12 +19,12 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: 'Harshitha Golla — Beyond the obvious',
   description:
-    "Portfolio of Harshitha Golla, an Artificial Intelligence undergraduate at SAI University, Chennai, exploring the intersections of technology, people and ideas.",
+    'Portfolio of Harshitha Golla — an Artificial Intelligence undergraduate at SAI University, Chennai, interested in exploring the intersections of technology, people and ideas.',
   generator: 'v0.app',
   openGraph: {
     title: 'Harshitha Golla — Beyond the obvious. Curiosity into creation.',
     description:
-      'A personal journal of an emerging technologist: questions, projects and field notes from an Artificial Intelligence undergraduate in Chennai.',
+      'A personal journal of an emerging technologist: projects, questions and field notes from an AI undergraduate at SAI University, Chennai.',
     type: 'website',
   },
 }

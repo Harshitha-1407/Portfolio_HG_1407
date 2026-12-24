@@ -138,6 +138,38 @@ body::after {
   background-color: var(--surface);
 }
 
+/* Project visual compositions */
+.warm-glow-top {
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    color-mix(in oklab, var(--highlight) 14%, transparent),
+    transparent 60%
+  );
+}
+
+.halftone {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 24%, transparent) 1px,
+    transparent 1.4px
+  );
+  background-size: 8px 8px;
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--foreground) 8%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--foreground) 8%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+}
+
 /* Registration marks around the portrait, like a printed plate */
 .corner-mark {
   position: absolute;
