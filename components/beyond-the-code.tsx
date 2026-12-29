@@ -86,8 +86,20 @@ export function BeyondTheCode() {
             <Reveal delay={200}>
               <div className="border-t border-foreground/12 pt-5">
                 <h3 className="eyebrow text-highlight">{beyondAcademics.label}</h3>
-                <p className="mt-3 font-serif text-lg italic leading-snug text-muted-foreground">
-                  {beyondAcademics.value}
+                <ul className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-2 font-serif text-lg leading-snug text-foreground/90">
+                  {beyondAcademics.interests.map((interest, index) => (
+                    <li key={interest} className="whitespace-nowrap">
+                      {interest}
+                      {index < beyondAcademics.interests.length - 1 && (
+                        <span aria-hidden="true" className="ml-2.5 text-highlight/80">
+                          ·
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground">
+                  {beyondAcademics.note}
                 </p>
               </div>
             </Reveal>

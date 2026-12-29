@@ -194,8 +194,18 @@ export const beyondCode = {
     ],
   },
   beyondAcademics: {
-    label: 'Beyond academics',
-    value: '[ Personal interests and creative pursuits — to be added ]',
+    label: 'Beyond Academics',
+    interests: [
+      'Literature & Mythology',
+      'Music',
+      'Japanese Language',
+      'Crochet & Crafts',
+      'Visual Aesthetics',
+      'Fashion',
+      'Storytelling',
+      'Cultural Exploration',
+    ],
+    note: 'Drawn to stories, creative expression, beautiful details and discovering new perspectives.',
   },
 } as const
 
