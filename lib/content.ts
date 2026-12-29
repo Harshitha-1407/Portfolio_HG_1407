@@ -163,7 +163,7 @@ export const beyondCode = {
     school: 'SAI University, Chennai',
     standing: 'Second-year undergraduate',
     rows: [
-      { label: 'Academic achievement', value: '9.48 CGPA after first year' },
+      { label: 'Academic achievement', value: '9.5 CGPA after first year' },
       {
         label: 'Additional learning',
         value: 'IIT Madras BS in Data Science — [ participation status to be confirmed ]',
