@@ -26,7 +26,7 @@ export function Navbar() {
 
       if (!isHome) {
         const base = pathname.split('/')[1]
-        setActiveId(base === 'field-notes' ? 'field-notes' : 'projects')
+        setActiveId(base === 'projects' ? 'projects' : '')
         return
       }
 

@@ -10,7 +10,7 @@ export function Contact() {
     <section id="contact" className="relative border-t border-foreground/10 py-24 sm:py-28 lg:py-36">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <SectionLabel index="06">{contact.label}</SectionLabel>
+          <SectionLabel index="05">{contact.label}</SectionLabel>
         </Reveal>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">

@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react'
 import { lens } from '@/lib/content'
 import { Reveal } from '@/components/reveal'
 import { SectionLabel } from '@/components/section-label'
@@ -52,16 +51,6 @@ export function MyLens() {
           <p className="mt-12 max-w-xl font-serif text-lg italic leading-snug text-muted-foreground">
             {lens.footnote}
           </p>
-          <a
-            href={lens.link.href}
-            className="group mt-10 inline-flex items-center gap-2.5 text-sm text-highlight underline decoration-highlight/40 underline-offset-[6px] transition-colors duration-300 hover:decoration-highlight"
-          >
-            {lens.link.label}
-            <ArrowRight
-              aria-hidden="true"
-              className="size-4 transition-transform duration-300 group-hover:translate-x-1"
-            />
-          </a>
         </Reveal>
       </div>
     </section>

@@ -1,5 +1,4 @@
 // All homepage copy lives here so the components stay purely presentational.
-// Field Notes entries and article bodies live in lib/field-notes.ts.
 // Values wrapped in [ square brackets ] are intentional placeholders waiting to be replaced.
 
 export type NavLink = { label: string; href: string }
@@ -32,7 +31,6 @@ export const nav: NavLink[] = [
   { label: 'My Lens', href: '#my-lens' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Field Notes', href: '#field-notes' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -137,10 +135,6 @@ export const lens = {
     },
   ],
   footnote: 'A personal philosophy, not a fixed process — every project bends it a little differently.',
-  link: {
-    label: 'See how the approach takes shape in Field Notes',
-    href: '#field-notes',
-  },
 } as const
 
 export const selectedWork = {

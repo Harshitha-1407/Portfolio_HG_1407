@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Harshitha Golla — Beyond the obvious. Curiosity into creation.',
     description:
-      'A personal journal of an emerging technologist: projects, questions and field notes from an AI undergraduate at SAI University, Chennai.',
+      'A personal journal of an emerging technologist: projects, questions and ways of thinking from an AI undergraduate at SAI University, Chennai.',
     type: 'website',
   },
 }
